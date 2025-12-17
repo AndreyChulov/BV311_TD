@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers bases\Aseprite\Tower 03.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers bases\Aseprite\Tower 04.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 01 - Projectile - Impact.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 01 - Projectile.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 01 - Weapon.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 02 - Projectile - Impact.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 02 - Projectile.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 02 - Weapon.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 03 - Projectile - Impact.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 03 - Projectile.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 04\Aseprite\Tower 04 - Level 03 - Weapon.aseprite" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 01 - Projectile - Impact.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 01 - Projectile.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 01 - Weapon.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 02 - Projectile - Impact.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 02 - Projectile.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 02 - Weapon.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 03 - Projectile - Impact.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 03 - Projectile.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\Assets\Foozle_2DS0018_Spire_TowerPack_2\Towers Weapons\Tower 03\GIFs\Tower 03 - Level 03 - Weapon.gif" />
+      <_ContentIncludedByDefault Remove="wwwroot\js\TD\MoveEngine\MoveEngine.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\js\TD\MoveEngine\MoveEngineResource.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\js\TD\MoveEngine\MoveEngineTimer.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\js\TD\Base\AbstractResource.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\js\TD\Utilites\CanvasHelper.js" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="wwwroot\js\TD\Game\" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    </ItemGroup>
+
+</Project>

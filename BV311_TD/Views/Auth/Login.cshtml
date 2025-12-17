@@ -1,0 +1,57 @@
+﻿@model BV311_TD.ViewModels.LoginViewModel
+
+@{
+    Layout = null;
+}
+
+<!-- Views/Auth/Login.cshtml -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Вход</title>
+    <link rel="stylesheet" href="~/css/game-auth.css" />
+</head>
+<body>
+<div class="auth-container">
+    <form class="auth-form" id="loginForm" method="post" action="/Auth/Login">
+        <h2>Вход</h2>
+            
+        <!-- Логин -->
+        <div class="input-group">
+            <label>Логин</label>
+            <input type="text" name="login" required />
+        </div>
+            
+        <!-- Пароль -->
+        <div class="input-group">
+            <label>Пароль</label>
+            <input type="password" name="password" required />
+        </div>
+            
+        <!-- Кнопка авторизации -->
+        <button type="submit" class="btn-submit">Войти</button>
+            
+        <!-- Кнопки переключения -->
+        <div class="form-switchers">
+            <button type="button" onclick="switchForm('forgot')">Забыл пароль</button>
+            <button type="button" onclick="switchForm('register')">Регистрация</button>
+        </div>
+    </form>
+</div>
+
+<!-- Модальное окно -->
+<div class="modal-overlay" id="modal">
+    <div class="modal-content" id="modalContent">
+        <button class="modal-close" id="modalCloseBtn">&times;</button>
+        <h3>Информация</h3>
+        <p>Для входа в систему используйте свои учётные данные. Если у вас нет аккаунта, зарегистрируйтесь.</p>
+        <p>@Model.Message</p>
+        <button class="btn-submit" id="modalConfirmBtn">Понятно</button>
+    </div>
+</div>
+
+<partial name="SwitchFormScript"/>
+<partial name="ModalPopupScript" for="ModalPopupScriptViewModel"/>
+
+</body>
+</html>

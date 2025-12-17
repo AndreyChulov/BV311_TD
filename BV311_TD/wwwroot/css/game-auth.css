@@ -1,0 +1,169 @@
+﻿/* wwwroot/css/game-auth.css */
+/* Футуристичная палитра: темно-синий фон, неоново-голубые элементы, фиолетовые акценты */
+
+/* Добавленные/обновлённые стили в game-auth.css */
+/* Модальное окно */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(10, 10, 31, 0.95); /* Затемнение */
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-overlay.active {
+    display: flex;
+    animation: modalFadeIn 0.5s forwards;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-content {
+    background: #1a1a2e;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 30px #00f0ff66;
+    position: relative;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    animation: contentZoom 0.4s forwards;
+}
+
+@keyframes contentZoom {
+    from { transform: scale(0.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 1.5rem;
+    background: none;
+    border: none;
+    color: #00ffff;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.modal-close:hover {
+    transform: rotate(90deg);
+}
+
+#modalConfirmBtn {
+    margin-top: 1rem;
+    width: auto;
+    padding: 0.5rem 1.5rem;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #0a0a1f;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.5s ease;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 400px;
+    padding: 2rem;
+    box-sizing: border-box;
+}
+
+.auth-form {
+    background: #1a1a2e;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px #00f0ff66;
+    animation: fadeIn 0.5s ease-in-out;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+h2 {
+    text-align: center;
+    color: #00ffff;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 0 5px #00ffffaa;
+}
+
+.input-group {
+    margin-bottom: 1.2rem;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #ccc;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 0.7rem;
+    border: none;
+    border-radius: 5px;
+    background: #2a2a40;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+    outline: none;
+    background: #3a3a50;
+    box-shadow: 0 0 5px #6a0dad;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 0.7rem;
+    background: linear-gradient(to right, #00ffff, #6a0dad);
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.btn-submit:hover {
+    transform: scale(1.03);
+}
+
+.form-switchers {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 1rem;
+}
+
+.form-switchers button {
+    background: none;
+    border: none;
+    color: #00ffff;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.form-switchers button:hover {
+    color: #00cfcf;
+}

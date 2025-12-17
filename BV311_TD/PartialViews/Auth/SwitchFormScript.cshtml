@@ -1,0 +1,11 @@
+﻿<script>
+    // Плавное переключение между формами
+    function switchForm(formName) {
+        const form = document.querySelector('.auth-form');
+        form.style.opacity = 0;
+        setTimeout(() => {
+            window.location.href = 
+                `./${formName === 'forgot' ? 'ForgotPassword' : formName === 'register' ? 'Register' : 'Login'}`;
+        }, 300);
+    }
+</script>

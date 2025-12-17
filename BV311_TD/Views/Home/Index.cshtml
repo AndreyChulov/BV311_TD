@@ -1,0 +1,65 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+@section HeadScripts{
+    <!--<script src="js/TD/Canvas.js" type="module"></script>-->
+}
+
+@section BottomBodyScripts{
+    <script language="JavaScript" type="module">
+        import {Canvas} from "./js/TD/Canvas.js";
+        import {GraphicEngine} from "./js/TD/Game/GraphicEngine/GraphicEngine.js";
+        import {FpsMeterResource} from "./js/TD/Resources/FpsMeterResource.js";
+        import {ImageResource} from "./js/TD/Resources/ImageResource.js";
+
+        const canvas = new Canvas("gameField");
+        const graphicEngine = new GraphicEngine(canvas)
+
+        
+        const stopEngine = function (_graphicEngine, _resources) {
+            _graphicEngine.Stop()
+
+            for (const resource of _resources) {
+                resource.Destroy()
+            }
+        };
+
+        
+        
+        canvas.Init();
+        graphicEngine.Init();
+        
+        const resources = [];
+        
+        resources.push(new ImageResource(44, 56, 39, 61, canvas));
+        
+        resources.push(new FpsMeterResource(80, 90, 10, 15, canvas));
+        
+        graphicEngine.LoadResources(resources);
+
+        setTimeout(stopEngine, 10000, graphicEngine, resources);
+        
+        graphicEngine.Start();
+        
+        const fieldSize = canvas.fieldSize
+        console.log(`Canvas field size is [${fieldSize.width}, ${fieldSize.height}]`)
+    
+    </script>
+}
+
+<div class="text-center" style="
+    background-image: url('./Assets/background.png');
+    background-repeat: no-repeat;
+    background-position: top;
+    background-size: 100%;
+    height: 79vh;
+    width: 100%;
+    display: block;
+    position: absolute;
+    left: 0;
+    ">
+    <h1 class="display-4">Welcome</h1>
+    <canvas id="gameField" width="600" height="600" style="width: auto; height: 75%; aspect-ratio: 1/1;"></canvas>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
