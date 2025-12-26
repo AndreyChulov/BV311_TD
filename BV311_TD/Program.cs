@@ -1,4 +1,6 @@
+using BV311_TD.Database;
 using BV311_TD.Services;
+using BV311_TD.Services.HostedServices;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,15 +20,19 @@ builder.Services.AddSession(options =>
     options.Cookie.HttpOnly = true;
 });
 
-
+builder.Services.AddSingleton<IDatabase>(new DatabaseRoot());
 builder.Services.AddSingleton(new CurrentUserService());
+builder.Services.AddSingleton<IPasswordProviderService>(new PasswordProviderService());
 
 //builder.Services.AddHostedService()
 builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<SessionProviderService>();
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<DataProviderService>();
+//builder.Services.Add
 //builder.Services.AddScoped<>();
+
+builder.Services.AddHostedService<DatabasePopulationService>();
 
 var app = builder.Build();
 
