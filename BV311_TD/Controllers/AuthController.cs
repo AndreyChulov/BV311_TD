@@ -1,4 +1,6 @@
 ﻿using BV311_TD.Services;
+using BV311_TD.Services.ScopedServices;
+using BV311_TD.Services.SingletonServices;
 using BV311_TD.ViewModels;
 using Microsoft.AspNetCore.Mvc;
 
@@ -8,7 +10,7 @@ public class AuthController (
         AuthService authService, 
         CurrentUserService currentUserService,
         DataProviderService dataProviderService,
-        SessionProviderService sessionProviderService
+        SessionProviderServiceOld sessionProviderServiceOld
     ) : Controller
 {
     public IActionResult Index()
@@ -36,7 +38,7 @@ public class AuthController (
     {
         authService.Login(login, password);
         
-        var isSuccess = sessionProviderService.SessionDataModel?.IsAuthorized ?? false;
+        var isSuccess = sessionProviderServiceOld.SessionDataModel?.IsAuthorized ?? false;
         // Здесь будет логика проверки учетных данных
 
         if (isSuccess)

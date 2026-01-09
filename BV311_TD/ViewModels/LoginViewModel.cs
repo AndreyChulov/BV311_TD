@@ -1,5 +1,7 @@
 ﻿using BV311_TD.PartialViewModels.Auth;
 using BV311_TD.Services;
+using BV311_TD.Services.ScopedServices;
+using BV311_TD.Services.SingletonServices;
 
 namespace BV311_TD.ViewModels;
 

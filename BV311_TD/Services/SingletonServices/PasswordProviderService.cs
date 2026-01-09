@@ -1,8 +1,8 @@
-﻿using System.Buffers.Text;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using BV311_TD.Database.Tables;
+using BV311_TD.Services.Interfaces;
 
-namespace BV311_TD.Services;
+namespace BV311_TD.Services.SingletonServices;
 
 public class PasswordProviderService :  IPasswordProviderService
 {
@@ -13,13 +13,18 @@ public class PasswordProviderService :  IPasswordProviderService
         var hashedSalt = MD5.HashData(Convert.FromBase64String(base64Salt));
         var secret = $"{base64Salt}.{password}.{hashedSalt}";
         var base64Secret = ToBase64String(secret);
-        var hashedPassword = MD5.HashData(Convert.FromBase64String(base64Secret));
+        var hashedPassword = SHA512.HashData(Convert.FromBase64String(base64Secret));
 
         return new Password()
         {
             PasswordHash = Convert.ToBase64String(hashedPassword),
             PasswordSalt = salt,
         };
+    }
+
+    public string GetDbPasswordHash(string password, string salt)
+    {
+        throw new NotImplementedException();
     }
 
     private string ToBase64String(string salt)
