@@ -1,5 +1,6 @@
 ﻿using BV311_TD.PartialViewModels.Auth;
 using BV311_TD.Services;
+using BV311_TD.Services.Interfaces;
 using BV311_TD.Services.ScopedServices;
 using BV311_TD.Services.SingletonServices;
 
@@ -11,14 +12,29 @@ public class LoginViewModel
     
     public string Message { get; private set; }
 
-    public LoginViewModel(DataProviderService dataProviderService, CurrentUserService currentUserService)
+    public LoginViewModel(IMessagesService messagesService)
     {
-        ModalPopupScriptViewModel = new()
+        if (messagesService.GetAllMessages().Any())
         {
-            ShowModal = !dataProviderService.IsFirstRequest
-        };
-        
-        Message = string.IsNullOrEmpty(currentUserService.CurrentUser.Password) ? 
-            "Авторизация провалена" : "Авторизация успешна";
+            ModalPopupScriptViewModel = new()
+            {
+                ShowModal = true
+            };
+            
+            var message = messagesService.GetAllMessages().First();
+            
+            messagesService.RemoveMessage(message);
+            
+            Message = message.Message ?? string.Empty;
+        }
+        else
+        {
+            ModalPopupScriptViewModel = new()
+            {
+                ShowModal = false
+            };
+            
+            Message = string.Empty;
+        }
     }
 }

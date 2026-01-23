@@ -6,5 +6,4 @@ public interface ISessionDataService
 {
     public LoggedInUserInfo? LoggedInUserInfo { get; set; }
     public List<MessagesInfo> MessagesInfo { get; set; }
-    public bool IsLoggedIn { get; }
 }

@@ -31,7 +31,8 @@ builder.Services.AddHttpContextAccessor();
 builder.Services.AddScoped<ISessionService, SessionService>();
 builder.Services.AddScoped<ISessionDataService, SessionDataService>();
 builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
-builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<IMessagesService, MessagesService>();
+builder.Services.AddScoped<IAuthService, AuthService>();
 //builder.Services.Add
 //builder.Services.AddScoped<>();
 

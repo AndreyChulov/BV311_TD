@@ -52,8 +52,6 @@ public class SessionDataService : ISessionDataService
         }
     }
     
-    public bool IsLoggedIn => LoggedInUserInfo != null;
-    
     // ReSharper disable once ConvertToPrimaryConstructor
     public SessionDataService(ISessionService sessionService, IDatabaseService databaseService)
     {

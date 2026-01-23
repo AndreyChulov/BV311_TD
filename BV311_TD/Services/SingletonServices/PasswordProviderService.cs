@@ -9,6 +9,12 @@ public class PasswordProviderService :  IPasswordProviderService
     public Password GetDbPasswordData(string password)
     {
         var salt = Guid.NewGuid().ToString().Replace("-", "").ToLower();
+
+        return GetDbPasswordData(password, salt);
+    }
+
+    public Password GetDbPasswordData(string password, string salt)
+    {
         var base64Salt = ToBase64String(salt);
         var hashedSalt = MD5.HashData(Convert.FromBase64String(base64Salt));
         var secret = $"{base64Salt}.{password}.{hashedSalt}";
@@ -20,11 +26,6 @@ public class PasswordProviderService :  IPasswordProviderService
             PasswordHash = Convert.ToBase64String(hashedPassword),
             PasswordSalt = salt,
         };
-    }
-
-    public string GetDbPasswordHash(string password, string salt)
-    {
-        throw new NotImplementedException();
     }
 
     private string ToBase64String(string salt)

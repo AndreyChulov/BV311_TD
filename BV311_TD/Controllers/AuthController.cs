@@ -1,4 +1,5 @@
 ﻿using BV311_TD.Services;
+using BV311_TD.Services.Interfaces;
 using BV311_TD.Services.ScopedServices;
 using BV311_TD.Services.SingletonServices;
 using BV311_TD.ViewModels;
@@ -7,10 +8,9 @@ using Microsoft.AspNetCore.Mvc;
 namespace BV311_TD.Controllers;
 
 public class AuthController (
-        AuthService authService, 
-        CurrentUserService currentUserService,
-        DataProviderService dataProviderService,
-        SessionProviderServiceOld sessionProviderServiceOld
+        IAuthService authService, 
+        ICurrentUserService currentUserService,
+        IMessagesService messagesService
     ) : Controller
 {
     public IActionResult Index()
@@ -23,9 +23,7 @@ public class AuthController (
     /// </summary>
     public IActionResult Login()
     {
-        var viewModel = new LoginViewModel(dataProviderService, currentUserService);
-        
-        dataProviderService.IsFirstRequest = false;
+        var viewModel = new LoginViewModel(messagesService);
         
         return View(viewModel);
     }
@@ -37,20 +35,11 @@ public class AuthController (
     public IActionResult Login(string login, string password)
     {
         authService.Login(login, password);
-        
-        var isSuccess = sessionProviderServiceOld.SessionDataModel?.IsAuthorized ?? false;
-        // Здесь будет логика проверки учетных данных
 
-        if (isSuccess)
-        {
-            currentUserService.CurrentUser = authService.GetUser(login);
-            
-            return RedirectToAction("Index", "Home");
-        }
-        else
-        {
-            return RedirectToAction("Login", "Auth");
-        }
+        var isSuccess = currentUserService.IsLoggedIn;
+
+        // Здесь будет логика проверки учетных данных
+        return isSuccess ? RedirectToAction("Index", "Home") : RedirectToAction("Login", "Auth");
         
     }
     

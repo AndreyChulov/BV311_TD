@@ -4,6 +4,6 @@ namespace BV311_TD.Services.Interfaces;
 
 public interface IPasswordProviderService
 {
-    public Password GetDbPasswordData(string password);
-    public string GetDbPasswordHash(string password, string salt);
+    Password GetDbPasswordData(string password);
+    Password GetDbPasswordData(string password, string salt);
 }
