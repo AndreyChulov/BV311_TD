@@ -1,5 +1,5 @@
-﻿import canvasValidator from "./canvasValidator";
-import { Canvas } from "./canvas";
+﻿import canvasValidator from "./canvasValidator.js";
+import { Canvas } from "./canvas.js";
 
 class CanvasProvider {
     /**

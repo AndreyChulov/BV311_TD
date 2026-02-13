@@ -1,4 +1,4 @@
-﻿import {CanvasContextTransform} from "./canvasContextTransform";
+﻿import {CanvasContextTransform} from "./canvasContextTransform.js";
 
 export default class CanvasContext {
     /**

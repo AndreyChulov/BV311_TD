@@ -1,4 +1,4 @@
-﻿import {FieldSize} from "./DataModel/FieldSize.js";
+﻿import {FieldSize} from "../DataModel/FieldSize.js";
 import CanvasContext from "./canvasContext.js";
 
 export class Canvas {
